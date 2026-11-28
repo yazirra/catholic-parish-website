@@ -1,79 +1,62 @@
 # Catholic Parish Website
 
-A clean, modern Nigerian Catholic parish brochure site built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Placeholder branding throughout — swap parish name, motto, logo, and contact details in one config file.
+Installable **WordPress theme** for a Nigerian Catholic parish, plus a **Next.js design reference** that shares the same visual direction (forest green, warm gold, transparent nav with a popping logo).
 
-## Quick start (VS Code)
+Placeholder branding throughout — swap parish name, motto, logo, contact, and Mass times in the WordPress Customizer (or in the Next.js config if you only preview the design app).
+
+## Primary path: WordPress theme
+
+Theme folder: [`wordpress/st-parish/`](./wordpress/st-parish/)
+
+### Upload & activate
+
+1. Use the prebuilt zip `st-parish-wordpress-theme.zip` (Project store `media/`, or build with the command below).
+2. WordPress admin → **Appearance → Themes → Add New → Upload Theme** → install → activate.
+3. **Appearance → St. Parish Setup** → **Install sample content**.
+4. **Appearance → Customize → Parish Settings** for branding / Mass times.
+5. **Appearance → Customize → Site Identity** for logo (optional).
 
 ```bash
-# 1. Clone
-git clone https://github.com/yazirra/catholic-parish-website.git
-cd catholic-parish-website
+# Build installable zip from this repo
+cd wordpress
+zip -r st-parish-wordpress-theme.zip st-parish -x "*.DS_Store"
+```
 
-# 2. Install dependencies
+Full install, bulletin PDF workflow, and local WP / VS Code notes: **[docs/WORDPRESS.md](./docs/WORDPRESS.md)**.
+
+### Add a parish bulletin (WordPress)
+
+1. Media → Add New → upload the PDF.
+2. Bulletins → Add Bulletin → title + date.
+3. Select PDF in the Bulletin PDF meta box → Publish.
+4. Visit `/bulletins/`.
+
+## Secondary: Next.js design reference
+
+Useful for front-end iteration. Not required for production.
+
+```bash
 npm install
-
-# 3. Start the local dev server
 npm run dev
 ```
 
-Then open the folder in VS Code (`File → Open Folder…`) and visit [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Branding: `src/config/parish.ts`. Next.js bulletins: `src/config/bulletins.ts` + `public/bulletins/`.
 
-### Scripts
+See [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md) for Next.js conventions.
 
-| Command         | Description                          |
-| --------------- | ------------------------------------ |
-| `npm run dev`   | Dev server with Turbopack            |
-| `npm run build` | Production build                     |
-| `npm run start` | Serve the production build           |
-| `npm run lint`  | ESLint                               |
+### Scripts (Next.js only)
+
+| Command         | Description               |
+| --------------- | ------------------------- |
+| `npm run dev`   | Dev server with Turbopack |
+| `npm run build` | Production build          |
+| `npm run start` | Serve production build    |
+| `npm run lint`  | ESLint                    |
 
 ## Requirements
 
-- Node.js 20+ (22 recommended)
-- npm 10+
-
-## Project structure
-
-```
-src/
-  app/                 # App Router pages (Home, About, Mass Times, Bulletins, …)
-  components/          # Header, Hero, Footer, shared UI
-  config/parish.ts     # ★ Branding & content config (edit here first)
-  config/bulletins.ts  # ★ Weekly bulletin PDF list
-public/
-  branding/logo.svg    # ★ Swap parish logo here
-  bulletins/           # ★ Drop new bulletin PDFs here
-  images/              # Hero & gallery photography
-docs/
-  DEVELOPMENT.md       # Standards for future developers
-```
-
-## Change branding (name, motto, logo)
-
-1. Edit `src/config/parish.ts` — name, motto, city, diocese, contact, mass times.
-2. Replace `public/branding/logo.svg` (keep the path, or update `logoPath` in config).
-3. Optionally update hero/gallery images under `public/images/`.
-
-## Add a parish bulletin PDF
-
-1. Save the PDF under `public/bulletins/` (e.g. `bulletin-2025-11-30.pdf`).
-2. Open `src/config/bulletins.ts` and add an entry at the **top** of the `bulletins` array (newest first):
-
-```ts
-{
-  title: "1st Sunday of Advent",
-  date: "2025-11-30",
-  dateLabel: "30 November 2025",
-  pdfPath: "/bulletins/bulletin-2025-11-30.pdf",
-  summary: "Optional one-line note for visitors.",
-},
-```
-
-3. Visit `/bulletins` locally to confirm the download link works.
-
-Visitors reach bulletins from the primary nav (**Bulletins**), the homepage “Parish Life” section, and a link on **Events & News**.
-
-See [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md) for design tokens, content editing, and deployment notes.
+- **WordPress:** 6.4+, PHP 8.0+
+- **Next.js preview (optional):** Node.js 20+ (22 recommended)
 
 ## Design direction
 
@@ -81,4 +64,4 @@ Warm stone, gold, and deep forest green — a dignified Catholic palette suited 
 
 ## License
 
-Private parish project unless otherwise stated. Placeholder photography from Unsplash — replace with parish-owned images before production launch.
+Private parish project unless otherwise stated. Placeholder photography from Unsplash — replace with parish-owned images before production launch. Theme code: GPLv2 or later (WordPress requirement).

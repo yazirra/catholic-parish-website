@@ -2,39 +2,62 @@
 
 Guidance for anyone extending this parish website.
 
+## Production vs design reference
+
+| Track | Role |
+| ----- | ---- |
+| **`wordpress/st-parish/`** | **Primary production path** — installable classic WordPress theme |
+| Repo-root **Next.js** app | Design reference / optional local preview |
+
+WordPress install, Customizer, bulletins, and sample content: **[WORDPRESS.md](./WORDPRESS.md)**.
+
 ## Stack
 
-- **Next.js 15** App Router + React 19
-- **TypeScript**
-- **Tailwind CSS v4** (via `@import "tailwindcss"` in `globals.css`)
-- Google fonts via `next/font`: **Cormorant Garamond** (display) + **Source Sans 3** (body)
+### WordPress (production)
 
-Keep dependencies lean. Prefer static content and simple client islands (`Header`, `Reveal`) over a CMS until the parish needs one.
+- Classic PHP theme (WP 6.4+, PHP 8.0+)
+- Customizer panel **Parish Settings** + `st_bulletin` CPT for PDF bulletins
+- CSS tokens in `wordpress/st-parish/assets/css/theme.css`
+- Google fonts: **Cormorant Garamond** + **Source Sans 3**
+
+### Next.js (design reference only)
+
+- **Next.js 15** App Router + React 19 + TypeScript + Tailwind CSS v4
+- Config: `src/config/parish.ts`, `src/config/bulletins.ts`
 
 ## Folder layout
 
 | Path | Purpose |
 | ---- | ------- |
-| `src/config/parish.ts` | Single source of truth for branding & mass times |
-| `src/config/bulletins.ts` | Weekly bulletin PDF list (title, date, path) |
-| `src/components/` | Shared layout and UI |
-| `src/app/<route>/page.tsx` | One folder per page |
-| `public/branding/` | Logo and brand assets |
-| `public/bulletins/` | Downloadable parish bulletin PDFs |
-| `public/images/` | Photography |
+| `wordpress/st-parish/` | ★ Installable WordPress theme (production) |
+| `docs/WORDPRESS.md` | ★ WP install, setup, bulletin PDFs |
+| `src/config/parish.ts` | Next.js branding & mass times (design reference) |
+| `src/config/bulletins.ts` | Next.js bulletin PDF list |
+| `src/components/` | Next.js shared UI |
+| `src/app/<route>/page.tsx` | Next.js pages |
+| `public/branding/` | Next.js logo |
+| `public/bulletins/` | Next.js sample PDFs |
+| `public/images/` | Shared photography sources |
 | `docs/` | Developer documentation |
 
 ## Branding swap checklist
 
+### WordPress (preferred)
+
+1. **Appearance → Customize → Parish Settings** — name, motto, contact, Mass times.
+2. **Appearance → Customize → Site Identity** — logo (or replace `wordpress/st-parish/assets/branding/logo.svg`).
+3. Replace hero/gallery under `wordpress/st-parish/assets/images/` (or Media Library + template edits).
+4. Search for remaining `[Parish Name]`, `TBA`, and `TBD` placeholders.
+
+### Next.js design reference
+
 1. Update fields in `src/config/parish.ts`.
-2. Replace `public/branding/logo.svg` (square SVG works best in the nav).
+2. Replace `public/branding/logo.svg`.
 3. Refresh `public/images/hero-church.jpg` and gallery assets.
-4. Search the repo for remaining `[Parish Name]`, `TBA`, and `TBD` placeholders.
-5. Update `metadata` descriptions if the tagline changes significantly.
 
 ## Design tokens
 
-Defined as CSS variables in `src/app/globals.css`:
+Defined as CSS variables in `wordpress/st-parish/assets/css/theme.css` (and mirrored in `src/app/globals.css`):
 
 | Token | Role |
 | ----- | ---- |
@@ -107,10 +130,9 @@ An offline zip of the project source (excluding `node_modules`, `.next`, and `.g
 
 ## Deployment notes
 
-- Static-friendly brochure site; deploy to **Vercel**, **Netlify**, or any Node host that supports Next.js.
-- Set the production domain in your host dashboard; no env vars required for the placeholder site.
-- Before launch: replace Unsplash images with licensed parish photography, connect the contact form, and enable a real giving provider.
-- Run `npm run build` locally to catch type and lint issues before shipping.
+- **Production:** host WordPress (managed WP, Local → staging, or any PHP host). Upload `st-parish-wordpress-theme.zip` or deploy `wordpress/st-parish/` into `wp-content/themes/`.
+- **Design preview only:** Next.js can deploy to **Vercel** / **Netlify**; not required for parish staff workflows.
+- Before launch: replace Unsplash images with licensed parish photography, connect the contact form (WP plugin or endpoint), and enable a real giving provider (Paystack / Flutterwave).
 
 ## Git conventions
 
