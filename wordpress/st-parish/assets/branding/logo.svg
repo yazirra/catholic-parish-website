@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Parish logo placeholder</title>
+  <!-- Warm gold disc so the mark reads clearly on transparent nav -->
+  <circle cx="32" cy="32" r="30" fill="#C9A227"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#F4E4A6" stroke-width="1.5"/>
+  <!-- Deep forest cross -->
+  <rect x="28" y="12" width="8" height="40" rx="1.5" fill="#143528"/>
+  <rect x="16" y="22" width="32" height="8" rx="1.5" fill="#143528"/>
+  <!-- Subtle highlight on gold -->
+  <circle cx="22" cy="18" r="4" fill="#F4E4A6" opacity="0.35"/>
+</svg>
