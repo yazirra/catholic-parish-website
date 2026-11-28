@@ -16,9 +16,11 @@ Keep dependencies lean. Prefer static content and simple client islands (`Header
 | Path | Purpose |
 | ---- | ------- |
 | `src/config/parish.ts` | Single source of truth for branding & mass times |
+| `src/config/bulletins.ts` | Weekly bulletin PDF list (title, date, path) |
 | `src/components/` | Shared layout and UI |
 | `src/app/<route>/page.tsx` | One folder per page |
 | `public/branding/` | Logo and brand assets |
+| `public/bulletins/` | Downloadable parish bulletin PDFs |
 | `public/images/` | Photography |
 | `docs/` | Developer documentation |
 
@@ -50,6 +52,24 @@ Defined as CSS variables in `src/app/globals.css`:
 - Nav links are declared in `navLinks` inside `parish.ts`.
 - Contact form and donate buttons are **stubs** — wire to email/API or Paystack/Flutterwave when ready.
 
+## Adding a bulletin PDF
+
+Parish staff can publish a new weekly bulletin without redesigning the page:
+
+1. Export or save the bulletin as a PDF.
+2. Place it in `public/bulletins/` with a clear filename, e.g. `bulletin-YYYY-MM-DD.pdf`.
+3. Edit `src/config/bulletins.ts` — insert a new object at the **top** of the `bulletins` array (list is newest-first):
+   - `title` — liturgical or week title shown on `/bulletins`
+   - `date` — ISO `YYYY-MM-DD` (sorting / `<time datetime>`)
+   - `dateLabel` — visitor-facing date string
+   - `pdfPath` — public URL, must match the file under `public/` (e.g. `/bulletins/bulletin-2025-11-30.pdf`)
+   - `summary` — optional one-line description
+4. Run `npm run dev` and open [http://localhost:3000/bulletins](http://localhost:3000/bulletins). Use **Download PDF** to verify.
+
+Two placeholder sample PDFs ship under `public/bulletins/` so downloads work out of the box. Replace them with real parish files when ready.
+
+The Bulletins page uses the same list layout as Events (bordered rows, not card grids) so it stays consistent with the existing design language.
+
 ## Accessibility & SEO
 
 - Semantic landmarks: `header`, `main`, `footer`, `nav`, `address`.
@@ -73,6 +93,17 @@ npm run dev
 ```
 
 Open the project root in VS Code. Optional: install the ESLint and Tailwind CSS IntelliSense extensions.
+
+### Quick smoke checks
+
+1. Home (`/`) — hero, welcome, mass preview, events links including **Parish bulletins (PDF)**.
+2. Nav → **Bulletins** → `/bulletins` lists issues; each **Download PDF** opens/saves a file.
+3. Events page links through to Bulletins.
+4. Mobile menu includes Bulletins.
+
+## Offline source zip (backup)
+
+An offline zip of the project source (excluding `node_modules`, `.next`, and `.git`) may be kept in the Project store at `media/catholic-parish-website.zip` for local keep/backup on Yakubu’s computer. **That zip is a convenience archive — not a substitute for `git clone`.** Prefer cloning the GitHub repo for day-to-day work so history and updates stay available.
 
 ## Deployment notes
 

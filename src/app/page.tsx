@@ -159,12 +159,20 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link
-              href="/events"
-              className="mt-6 inline-block text-sm font-semibold text-forest-mid underline decoration-gold underline-offset-4"
-            >
-              All events & news
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <Link
+                href="/events"
+                className="inline-block text-sm font-semibold text-forest-mid underline decoration-gold underline-offset-4"
+              >
+                All events & news
+              </Link>
+              <Link
+                href="/bulletins"
+                className="inline-block text-sm font-semibold text-forest-mid underline decoration-gold underline-offset-4"
+              >
+                Parish bulletins (PDF)
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
