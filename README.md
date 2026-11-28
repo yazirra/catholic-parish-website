@@ -5,9 +5,9 @@ A clean, modern Nigerian Catholic parish brochure site built with **Next.js (App
 ## Quick start (VS Code)
 
 ```bash
-# 1. Clone (replace with your repo URL once created)
-git clone https://github.com/yazirra/<repo-name>.git
-cd <repo-name>
+# 1. Clone
+git clone https://github.com/yazirra/catholic-parish-website.git
+cd catholic-parish-website
 
 # 2. Install dependencies
 npm install
@@ -36,11 +36,13 @@ Then open the folder in VS Code (`File → Open Folder…`) and visit [http://lo
 
 ```
 src/
-  app/                 # App Router pages (Home, About, Mass Times, …)
+  app/                 # App Router pages (Home, About, Mass Times, Bulletins, …)
   components/          # Header, Hero, Footer, shared UI
   config/parish.ts     # ★ Branding & content config (edit here first)
+  config/bulletins.ts  # ★ Weekly bulletin PDF list
 public/
   branding/logo.svg    # ★ Swap parish logo here
+  bulletins/           # ★ Drop new bulletin PDFs here
   images/              # Hero & gallery photography
 docs/
   DEVELOPMENT.md       # Standards for future developers
@@ -51,6 +53,25 @@ docs/
 1. Edit `src/config/parish.ts` — name, motto, city, diocese, contact, mass times.
 2. Replace `public/branding/logo.svg` (keep the path, or update `logoPath` in config).
 3. Optionally update hero/gallery images under `public/images/`.
+
+## Add a parish bulletin PDF
+
+1. Save the PDF under `public/bulletins/` (e.g. `bulletin-2025-11-30.pdf`).
+2. Open `src/config/bulletins.ts` and add an entry at the **top** of the `bulletins` array (newest first):
+
+```ts
+{
+  title: "1st Sunday of Advent",
+  date: "2025-11-30",
+  dateLabel: "30 November 2025",
+  pdfPath: "/bulletins/bulletin-2025-11-30.pdf",
+  summary: "Optional one-line note for visitors.",
+},
+```
+
+3. Visit `/bulletins` locally to confirm the download link works.
+
+Visitors reach bulletins from the primary nav (**Bulletins**), the homepage “Parish Life” section, and a link on **Events & News**.
 
 See [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md) for design tokens, content editing, and deployment notes.
 

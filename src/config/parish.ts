@@ -66,6 +66,7 @@ export const navLinks = [
   { href: "/sacraments", label: "Sacraments" },
   { href: "/ministries", label: "Ministries" },
   { href: "/events", label: "Events" },
+  { href: "/bulletins", label: "Bulletins" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
   { href: "/donate", label: "Give" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { parish } from "@/config/parish";
 
@@ -26,12 +27,6 @@ const events = [
     title: "Harvest & Thanksgiving",
     body: "Annual harvest thanksgiving Mass and fundraising for parish mission priorities.",
   },
-  {
-    date: "Ongoing",
-    category: "News",
-    title: "Weekly parish bulletin",
-    body: "Placeholder for bulletin downloads and announcements. Connect a CMS or PDF library later.",
-  },
 ];
 
 export default function EventsPage() {
@@ -43,6 +38,16 @@ export default function EventsPage() {
       />
 
       <section className="mx-auto max-w-4xl px-5 py-16 md:px-8 md:py-20">
+        <p className="mb-10 max-w-2xl text-ink-soft leading-relaxed">
+          Looking for the weekly parish bulletin?{" "}
+          <Link
+            href="/bulletins"
+            className="font-semibold text-forest-mid underline decoration-gold underline-offset-4 hover:text-gold-muted"
+          >
+            Download PDFs on the Bulletins page
+          </Link>
+          .
+        </p>
         <ul>
           {events.map((event) => (
             <li
